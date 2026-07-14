@@ -1,0 +1,106 @@
+import org.gradle.api.tasks.SourceSetContainer
+
+plugins {
+    id 'io.github.gradle-nexus.publish-plugin' version '2.0.0'
+}
+
+def projectUrl = providers.environmentVariable('PROJECT_URL')
+        .orElse('https://git.rblb.it/rblb/stb-truetype')
+        .get()
+
+allprojects {
+    group = 'org.ngengine'
+    version = providers.environmentVariable('PROJECT_VERSION')
+            .orElse('1.0.0-SNAPSHOT')
+            .get()
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+    apply plugin: 'signing'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+        withSourcesJar()
+        withJavadocJar()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release.set(21)
+    }
+
+    tasks.withType(Javadoc).configureEach {
+        options.encoding = 'UTF-8'
+        options.addStringOption('Xdoclint:none', '-quiet')
+    }
+
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                from components.java
+                pom {
+                    name = 'stb-truetype'
+                    description = 'Pure Java, object-oriented port of stb_truetype.h'
+                    url = projectUrl
+                    licenses {
+                        license {
+                            name = 'MIT License'
+                            url = 'https://opensource.org/license/mit'
+                            distribution = 'repo'
+                        }
+                    }
+                    developers {
+                        developer {
+                            id = 'ngengine'
+                            name = 'NGEngine contributors'
+                        }
+                    }
+                    scm {
+                        url = projectUrl
+                        connection = "scm:git:${projectUrl}.git"
+                        developerConnection = "scm:git:${projectUrl}.git"
+                    }
+                }
+            }
+        }
+    }
+
+    signing {
+        def signingKey = providers.environmentVariable('SIGNING_KEY').orNull
+        def signingPassword = providers.environmentVariable('SIGNING_PASSWORD').orNull
+        if (signingKey && signingPassword) {
+            useInMemoryPgpKeys(signingKey, signingPassword)
+            sign publishing.publications
+        }
+    }
+}
+
+nexusPublishing {
+    repositories {
+        sonatype {
+            username = providers.environmentVariable('SONATYPE_USERNAME').orNull
+            password = providers.environmentVariable('SONATYPE_PASSWORD').orNull
+            nexusUrl.set(uri('https://ossrh-staging-api.central.sonatype.com/service/local/'))
+            snapshotRepositoryUrl.set(uri('https://central.sonatype.com/repository/maven-snapshots/'))
+        }
+    }
+}
+
+tasks.register('aggregateJavadocs', Javadoc) {
+    group = 'documentation'
+    description = 'Generates aggregated Javadocs for all modules.'
+    destinationDir = file("$buildDir/docs/javadoc")
+    source subprojects.collect { project ->
+        project.extensions.getByType(SourceSetContainer).named('main').get().allJava
+    }
+    classpath = files(subprojects.collect { project ->
+        project.extensions.getByType(SourceSetContainer).named('main').get().compileClasspath
+    })
+}
