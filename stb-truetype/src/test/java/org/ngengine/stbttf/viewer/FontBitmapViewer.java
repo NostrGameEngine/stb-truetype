@@ -317,9 +317,12 @@ public final class FontBitmapViewer {
             try {
                 Transferable transferable = support.getTransferable();
                 Object data = transferable.getTransferData(DataFlavor.javaFileListFlavor);
-                if (data instanceof List<?> files && !files.isEmpty() && files.get(0) instanceof File file) {
-                    loadFont(file);
-                    return true;
+                if (data instanceof List<?>) {
+                    List<?> files = (List<?>) data;
+                    if (!files.isEmpty() && files.get(0) instanceof File) {
+                        loadFont((File) files.get(0));
+                        return true;
+                    }
                 }
             } catch (Exception ex) {
                 status.setText("Drop failed: " + ex.getMessage());
@@ -369,9 +372,31 @@ public final class FontBitmapViewer {
         }
     }
 
-    private record GlyphImage(int codepoint, GlyphBitmap bitmap, int xoff, int yoff, int advancePx) {
+    private static final class GlyphImage {
+        private final int codepoint;
+        private final GlyphBitmap bitmap;
+        private final int xoff;
+        private final int yoff;
+        private final int advancePx;
+
+        GlyphImage(int codepoint, GlyphBitmap bitmap, int xoff, int yoff, int advancePx) {
+            this.codepoint = codepoint;
+            this.bitmap = bitmap;
+            this.xoff = xoff;
+            this.yoff = yoff;
+            this.advancePx = advancePx;
+        }
     }
 
-    private record Atlas(BufferedImage image, int requested, int rendered) {
+    private static final class Atlas {
+        private final BufferedImage image;
+        private final int requested;
+        private final int rendered;
+
+        Atlas(BufferedImage image, int requested, int rendered) {
+            this.image = image;
+            this.requested = requested;
+            this.rendered = rendered;
+        }
     }
 }

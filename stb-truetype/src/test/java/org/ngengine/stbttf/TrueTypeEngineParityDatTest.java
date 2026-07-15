@@ -358,55 +358,73 @@ public class TrueTypeEngineParityDatTest {
         return out;
     }
 
-    private record Box(int x0, int y0, int x1, int y1) {
+    private static final class Box {
+        private final int x0, y0, x1, y1;
+        Box(int x0, int y0, int x1, int y1) { this.x0 = x0; this.y0 = y0; this.x1 = x1; this.y1 = y1; }
+        int x0() { return x0; } int y0() { return y0; } int x1() { return x1; } int y1() { return y1; }
     }
 
-    private record BitmapCase(int width, int height, int xoff, int yoff, byte[] pixels) {
+    private static final class BitmapCase {
+        private final int width, height, xoff, yoff; private final byte[] pixels;
+        BitmapCase(int width, int height, int xoff, int yoff, byte[] pixels) { this.width = width; this.height = height; this.xoff = xoff; this.yoff = yoff; this.pixels = pixels; }
+        int width() { return width; } int height() { return height; } int xoff() { return xoff; } int yoff() { return yoff; } byte[] pixels() { return pixels; }
     }
 
-    private record KerningEntry(int glyph1, int glyph2, int advance) {
+    private static final class KerningEntry {
+        private final int glyph1, glyph2, advance;
+        KerningEntry(int glyph1, int glyph2, int advance) { this.glyph1 = glyph1; this.glyph2 = glyph2; this.advance = advance; }
+        int glyph1() { return glyph1; } int glyph2() { return glyph2; } int advance() { return advance; }
     }
 
-    private record BakedChar(int x0, int y0, int x1, int y1, float xoff, float yoff, float xadvance) {
+    private static final class BakedChar {
+        private final int x0, y0, x1, y1; private final float xoff, yoff, xadvance;
+        BakedChar(int x0, int y0, int x1, int y1, float xoff, float yoff, float xadvance) { this.x0 = x0; this.y0 = y0; this.x1 = x1; this.y1 = y1; this.xoff = xoff; this.yoff = yoff; this.xadvance = xadvance; }
+        int x0() { return x0; } int y0() { return y0; } int x1() { return x1; } int y1() { return y1; } float xoff() { return xoff; } float yoff() { return yoff; } float xadvance() { return xadvance; }
     }
 
-    private record Quad(float x0, float y0, float x1, float y1, float s0, float t0, float s1, float t1) {
+    private static final class Quad {
+        private final float x0, y0, x1, y1, s0, t0, s1, t1;
+        Quad(float x0, float y0, float x1, float y1, float s0, float t0, float s1, float t1) { this.x0 = x0; this.y0 = y0; this.x1 = x1; this.y1 = y1; this.s0 = s0; this.t0 = t0; this.s1 = s1; this.t1 = t1; }
+        float x0() { return x0; } float y0() { return y0; } float x1() { return x1; } float y1() { return y1; } float s0() { return s0; } float t0() { return t0; } float s1() { return s1; } float t1() { return t1; }
     }
 
-    private record BakeCase(int result, int width, int height, int firstChar, int count, byte[] pixels,
-                            BakedChar[] chars, Quad quad, float quadX, float quadY) {
+    private static final class BakeCase {
+        private final int result, width, height, firstChar, count; private final byte[] pixels; private final BakedChar[] chars; private final Quad quad; private final float quadX, quadY;
+        BakeCase(int result, int width, int height, int firstChar, int count, byte[] pixels, BakedChar[] chars, Quad quad, float quadX, float quadY) { this.result = result; this.width = width; this.height = height; this.firstChar = firstChar; this.count = count; this.pixels = pixels; this.chars = chars; this.quad = quad; this.quadX = quadX; this.quadY = quadY; }
+        int result() { return result; } int width() { return width; } int height() { return height; } int firstChar() { return firstChar; } int count() { return count; } byte[] pixels() { return pixels; } BakedChar[] chars() { return chars; } Quad quad() { return quad; } float quadX() { return quadX; } float quadY() { return quadY; }
     }
 
-    private record PackedChar(int x0, int y0, int x1, int y1, float xoff, float yoff,
-                              float xoff2, float yoff2, float xadvance) {
+    private static final class PackedChar {
+        private final int x0, y0, x1, y1; private final float xoff, yoff, xoff2, yoff2, xadvance;
+        PackedChar(int x0, int y0, int x1, int y1, float xoff, float yoff, float xoff2, float yoff2, float xadvance) { this.x0 = x0; this.y0 = y0; this.x1 = x1; this.y1 = y1; this.xoff = xoff; this.yoff = yoff; this.xoff2 = xoff2; this.yoff2 = yoff2; this.xadvance = xadvance; }
+        int x0() { return x0; } int y0() { return y0; } int x1() { return x1; } int y1() { return y1; } float xoff() { return xoff; } float yoff() { return yoff; } float xoff2() { return xoff2; } float yoff2() { return yoff2; } float xadvance() { return xadvance; }
     }
 
-    private record PackCase(int beginResult, int packResult, int width, int height, int firstChar, int count,
-                            byte[] pixels, PackedChar[] chars, Quad quad, float quadX, float quadY) {
+    private static final class PackCase {
+        private final int beginResult, packResult, width, height, firstChar, count; private final byte[] pixels; private final PackedChar[] chars; private final Quad quad; private final float quadX, quadY;
+        PackCase(int beginResult, int packResult, int width, int height, int firstChar, int count, byte[] pixels, PackedChar[] chars, Quad quad, float quadX, float quadY) { this.beginResult = beginResult; this.packResult = packResult; this.width = width; this.height = height; this.firstChar = firstChar; this.count = count; this.pixels = pixels; this.chars = chars; this.quad = quad; this.quadX = quadX; this.quadY = quadY; }
+        int beginResult() { return beginResult; } int packResult() { return packResult; } int width() { return width; } int height() { return height; } int firstChar() { return firstChar; } int count() { return count; } byte[] pixels() { return pixels; } PackedChar[] chars() { return chars; } Quad quad() { return quad; } float quadX() { return quadX; } float quadY() { return quadY; }
     }
 
-    private record Vertex(int type, int x, int y, int cx, int cy, int cx1, int cy1) {
+    private static final class Vertex {
+        private final int type, x, y, cx, cy, cx1, cy1;
+        Vertex(int type, int x, int y, int cx, int cy, int cx1, int cy1) { this.type = type; this.x = x; this.y = y; this.cx = cx; this.cy = cy; this.cx1 = cx1; this.cy1 = cy1; }
+        int type() { return type; } int x() { return x; } int y() { return y; } int cx() { return cx; } int cy() { return cy; } int cx1() { return cx1; } int cy1() { return cy1; }
     }
 
-    private record GlyphCase(int codepoint, int glyph, int isEmpty, int advance, int leftSideBearing,
-                             int hasCodepointBox, Box codepointBox, Box bitmapBox, Box subpixelBitmapBox,
-                             BitmapCase bitmap, BitmapCase makeBitmap, BitmapCase subpixelBitmap,
-                             Vertex[] vertices) {
+    private static final class GlyphCase {
+        private final int codepoint, glyph, isEmpty, advance, leftSideBearing, hasCodepointBox; private final Box codepointBox, bitmapBox, subpixelBitmapBox; private final BitmapCase bitmap, makeBitmap, subpixelBitmap; private final Vertex[] vertices;
+        GlyphCase(int codepoint, int glyph, int isEmpty, int advance, int leftSideBearing, int hasCodepointBox, Box codepointBox, Box bitmapBox, Box subpixelBitmapBox, BitmapCase bitmap, BitmapCase makeBitmap, BitmapCase subpixelBitmap, Vertex[] vertices) { this.codepoint = codepoint; this.glyph = glyph; this.isEmpty = isEmpty; this.advance = advance; this.leftSideBearing = leftSideBearing; this.hasCodepointBox = hasCodepointBox; this.codepointBox = codepointBox; this.bitmapBox = bitmapBox; this.subpixelBitmapBox = subpixelBitmapBox; this.bitmap = bitmap; this.makeBitmap = makeBitmap; this.subpixelBitmap = subpixelBitmap; this.vertices = vertices; }
+        int codepoint() { return codepoint; } int glyph() { return glyph; } int isEmpty() { return isEmpty; } int advance() { return advance; } int leftSideBearing() { return leftSideBearing; } int hasCodepointBox() { return hasCodepointBox; } Box codepointBox() { return codepointBox; } Box bitmapBox() { return bitmapBox; } Box subpixelBitmapBox() { return subpixelBitmapBox; } BitmapCase bitmap() { return bitmap; } BitmapCase makeBitmap() { return makeBitmap; } BitmapCase subpixelBitmap() { return subpixelBitmap; } Vertex[] vertices() { return vertices; }
     }
 
-    private record Fixture(int version, int numberOfFonts, int fontOffset, byte[] fontBytes,
-                           int ascent, int descent, int lineGap,
-                           int os2Present, int os2Ascent, int os2Descent, int os2LineGap,
-                           int fontX0, int fontY0, int fontX1, int fontY1,
-                           float scaleFor24px, float scaleFor64em,
-                           int kerningTableLength, int kernAV, int kernVA,
-                           byte[] familyName,
-                           int matchDejaVuSans, int matchMissing, int compareUtfOk, int compareUtfNo,
-                           int codepointSvgLength, int glyphSvgLength,
-                           int kerningTableLength2, KerningEntry[] kerningEntries,
-                           BakeCase bake, PackCase pack, BitmapCase codepointSdf, BitmapCase glyphSdf,
-                           float prefilterSubX, float prefilterSubY, BitmapCase prefilterBitmap,
-                           GlyphCase[] cases) {
+    private static final class Fixture {
+        private final int version, numberOfFonts, fontOffset, ascent, descent, lineGap, os2Present, os2Ascent, os2Descent, os2LineGap, fontX0, fontY0, fontX1, fontY1, kerningTableLength, kernAV, kernVA, matchDejaVuSans, matchMissing, compareUtfOk, compareUtfNo, codepointSvgLength, glyphSvgLength, kerningTableLength2;
+        private final byte[] fontBytes, familyName; private final float scaleFor24px, scaleFor64em, prefilterSubX, prefilterSubY; private final KerningEntry[] kerningEntries; private final BakeCase bake; private final PackCase pack; private final BitmapCase codepointSdf, glyphSdf, prefilterBitmap; private final GlyphCase[] cases;
+        Fixture(int version, int numberOfFonts, int fontOffset, byte[] fontBytes, int ascent, int descent, int lineGap, int os2Present, int os2Ascent, int os2Descent, int os2LineGap, int fontX0, int fontY0, int fontX1, int fontY1, float scaleFor24px, float scaleFor64em, int kerningTableLength, int kernAV, int kernVA, byte[] familyName, int matchDejaVuSans, int matchMissing, int compareUtfOk, int compareUtfNo, int codepointSvgLength, int glyphSvgLength, int kerningTableLength2, KerningEntry[] kerningEntries, BakeCase bake, PackCase pack, BitmapCase codepointSdf, BitmapCase glyphSdf, float prefilterSubX, float prefilterSubY, BitmapCase prefilterBitmap, GlyphCase[] cases) {
+            this.version = version; this.numberOfFonts = numberOfFonts; this.fontOffset = fontOffset; this.fontBytes = fontBytes; this.ascent = ascent; this.descent = descent; this.lineGap = lineGap; this.os2Present = os2Present; this.os2Ascent = os2Ascent; this.os2Descent = os2Descent; this.os2LineGap = os2LineGap; this.fontX0 = fontX0; this.fontY0 = fontY0; this.fontX1 = fontX1; this.fontY1 = fontY1; this.scaleFor24px = scaleFor24px; this.scaleFor64em = scaleFor64em; this.kerningTableLength = kerningTableLength; this.kernAV = kernAV; this.kernVA = kernVA; this.familyName = familyName; this.matchDejaVuSans = matchDejaVuSans; this.matchMissing = matchMissing; this.compareUtfOk = compareUtfOk; this.compareUtfNo = compareUtfNo; this.codepointSvgLength = codepointSvgLength; this.glyphSvgLength = glyphSvgLength; this.kerningTableLength2 = kerningTableLength2; this.kerningEntries = kerningEntries; this.bake = bake; this.pack = pack; this.codepointSdf = codepointSdf; this.glyphSdf = glyphSdf; this.prefilterSubX = prefilterSubX; this.prefilterSubY = prefilterSubY; this.prefilterBitmap = prefilterBitmap; this.cases = cases;
+        }
+        int version() { return version; } int numberOfFonts() { return numberOfFonts; } int fontOffset() { return fontOffset; } byte[] fontBytes() { return fontBytes; } int ascent() { return ascent; } int descent() { return descent; } int lineGap() { return lineGap; } int os2Present() { return os2Present; } int os2Ascent() { return os2Ascent; } int os2Descent() { return os2Descent; } int os2LineGap() { return os2LineGap; } int fontX0() { return fontX0; } int fontY0() { return fontY0; } int fontX1() { return fontX1; } int fontY1() { return fontY1; } float scaleFor24px() { return scaleFor24px; } float scaleFor64em() { return scaleFor64em; } int kerningTableLength() { return kerningTableLength; } int kernAV() { return kernAV; } int kernVA() { return kernVA; } byte[] familyName() { return familyName; } int matchDejaVuSans() { return matchDejaVuSans; } int matchMissing() { return matchMissing; } int compareUtfOk() { return compareUtfOk; } int compareUtfNo() { return compareUtfNo; } int codepointSvgLength() { return codepointSvgLength; } int glyphSvgLength() { return glyphSvgLength; } int kerningTableLength2() { return kerningTableLength2; } KerningEntry[] kerningEntries() { return kerningEntries; } BakeCase bake() { return bake; } PackCase pack() { return pack; } BitmapCase codepointSdf() { return codepointSdf; } BitmapCase glyphSdf() { return glyphSdf; } float prefilterSubX() { return prefilterSubX; } float prefilterSubY() { return prefilterSubY; } BitmapCase prefilterBitmap() { return prefilterBitmap; } GlyphCase[] cases() { return cases; }
 
         static Fixture load(String resource) throws IOException {
             try (InputStream raw = TrueTypeEngineParityDatTest.class.getResourceAsStream(resource)) {

@@ -11,7 +11,7 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -33,7 +33,7 @@ public class TrueTypeEnginePortTest {
 
     @Test
     void testInitAndFontMetrics() throws IOException {
-        byte[] data = Files.readAllBytes(Path.of("src/test/resources/DejaVuSans.ttf"));
+        byte[] data = Files.readAllBytes(Paths.get("src/test/resources/DejaVuSans.ttf"));
         StbttFontInfo info = new StbttFontInfo();
 
         assertEquals(1, TrueTypeEngine.stbtt_InitFont(info, ByteBuffer.wrap(data), 0));
@@ -51,7 +51,7 @@ public class TrueTypeEnginePortTest {
 
     @Test
     void testScaleHelpersMatchReferenceFormula() throws IOException {
-        byte[] data = Files.readAllBytes(Path.of("src/test/resources/DejaVuSans.ttf"));
+        byte[] data = Files.readAllBytes(Paths.get("src/test/resources/DejaVuSans.ttf"));
         StbttFontInfo info = new StbttFontInfo();
         assertEquals(1, TrueTypeEngine.stbtt_InitFont(info, ByteBuffer.wrap(data), 0));
 
@@ -66,7 +66,7 @@ public class TrueTypeEnginePortTest {
 
     @Test
     void testCodepointHorizontalMetricsParity() throws IOException {
-        byte[] data = Files.readAllBytes(Path.of("src/test/resources/DejaVuSans.ttf"));
+        byte[] data = Files.readAllBytes(Paths.get("src/test/resources/DejaVuSans.ttf"));
         StbttFontInfo info = new StbttFontInfo();
         assertEquals(1, TrueTypeEngine.stbtt_InitFont(info, ByteBuffer.wrap(data), 0));
 
@@ -76,7 +76,7 @@ public class TrueTypeEnginePortTest {
 
     @Test
     void testBitmapBoxAndBitmapParity() throws IOException {
-        byte[] data = Files.readAllBytes(Path.of("src/test/resources/DejaVuSans.ttf"));
+        byte[] data = Files.readAllBytes(Paths.get("src/test/resources/DejaVuSans.ttf"));
         StbttFontInfo info = new StbttFontInfo();
         assertEquals(1, TrueTypeEngine.stbtt_InitFont(info, ByteBuffer.wrap(data), 0));
 
@@ -129,7 +129,7 @@ public class TrueTypeEnginePortTest {
 
     @Test
     void statefulFontExposesJavaFriendlyMetricObjects() throws IOException {
-        byte[] data = Files.readAllBytes(Path.of("src/test/resources/DejaVuSans.ttf"));
+        byte[] data = Files.readAllBytes(Paths.get("src/test/resources/DejaVuSans.ttf"));
         StbFont font = new StbFont(ByteBuffer::allocate);
         assertEquals(1, font.init(ByteBuffer.wrap(data)));
 
@@ -160,7 +160,7 @@ public class TrueTypeEnginePortTest {
 
     @Test
     void statefulFontLocksGlobalLimits() throws IOException {
-        byte[] data = Files.readAllBytes(Path.of("src/test/resources/DejaVuSans.ttf"));
+        byte[] data = Files.readAllBytes(Paths.get("src/test/resources/DejaVuSans.ttf"));
         TrueTypeLimits.setMaxSingleAllocationBytes(256 * 1024 * 1024);
         StbFont font = new StbFont(ByteBuffer::allocate);
 

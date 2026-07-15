@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -15,7 +15,7 @@ class StbTrueTypeApiTest {
 
     @Test
     void loadsAndRendersThroughObjectApi() throws Exception {
-        ByteBuffer data = ByteBuffer.wrap(Files.readAllBytes(Path.of("src/test/resources/DejaVuSans.ttf")));
+        ByteBuffer data = ByteBuffer.wrap(Files.readAllBytes(Paths.get("src/test/resources/DejaVuSans.ttf")));
         StbTrueType loader = new StbTrueType(ByteBuffer::allocate);
 
         assertEquals(1, loader.getFontCount(data));
