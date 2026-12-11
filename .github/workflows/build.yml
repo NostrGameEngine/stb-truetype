@@ -76,7 +76,9 @@ jobs:
           cache: gradle
 
       - name: Publish snapshot to Central Portal
-        run: ./gradlew :stb-truetype:publishAllPublicationsToSonatypeRepository
+        env:
+          ORG_GRADLE_PROJECT_ngeRegistryToken: ${{ secrets.NGE_MAVEN_PUBLISH_TOKEN }}
+        run: ./gradlew :stb-truetype:publishAllPublicationsToSonatypeRepository ${{ secrets.NGE_MAVEN_PUBLISH_TOKEN != '' && ':stb-truetype:publishAllPublicationsToNgeRegistryRepository' || '' }}
 
   publish-release:
     name: Publish release
@@ -113,4 +115,6 @@ jobs:
           echo "PROJECT_VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Publish release to Central Portal
-        run: ./gradlew clean publishToSonatype closeAndReleaseSonatypeStagingRepository
+        env:
+          ORG_GRADLE_PROJECT_ngeRegistryToken: ${{ secrets.NGE_MAVEN_PUBLISH_TOKEN }}
+        run: ./gradlew clean publishToSonatype closeAndReleaseSonatypeStagingRepository ${{ secrets.NGE_MAVEN_PUBLISH_TOKEN != '' && 'publishAllPublicationsToNgeRegistryRepository' || '' }}
